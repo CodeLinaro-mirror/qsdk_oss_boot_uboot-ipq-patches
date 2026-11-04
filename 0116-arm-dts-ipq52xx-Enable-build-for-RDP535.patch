@@ -1,0 +1,28 @@
+From 317314154b24e702a07b38f6fdc1e645ee490fb8 Mon Sep 17 00:00:00 2001
+From: Thahir Ahamed T <tahamedt@qti.qualcomm.com>
+Date: Fri, 16 Oct 2026 12:31:02 +0530
+Subject: [PATCH] arm: dts: ipq52xx: Enable build for RDP535
+
+Enable build support for the following HM03.6 (RDP535)
+
+Change-Id: Ia172a06178f7ed91abdc202cdd77adc99495ddff
+Signed-off-by: Thahir Ahamed T <tahamedt@qti.qualcomm.com>
+---
+ arch/arm/dts/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
+index d7c058c0f08..05b077e29cf 100644
+--- a/arch/arm/dts/Makefile
++++ b/arch/arm/dts/Makefile
+@@ -20,6 +20,7 @@ dtb-$(CONFIG_TARGET_IPQ5210) += ipq5210-emulation.dtb \
+ 				ipq5210-rdp502.dtb \
+ 				ipq5210-rdp503.dtb \
+ 				ipq5210-rdp504.dtb \
++				ipq5210-rdp535.dtb \
+ 				ipq5210-rdp505.dtb \
+ 				ipq5210-rdp511.dtb \
+ 				ipq5210-rdp512.dtb \
+-- 
+2.34.1
+
