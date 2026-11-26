@@ -1,0 +1,50 @@
+From 3dbdf749b3a3bd49cf8d54852b4a9e05042c6aff Mon Sep 17 00:00:00 2001
+From: Gurumoorthy Santhakumar <gsanthak@qti.qualcomm.com>
+Date: Tue, 24 Nov 2026 17:51:34 +0530
+Subject: [PATCH] pci: pcie_dw_qcom: Add IPQ9650 SKU entry
+
+Add an IPQ9650 entry to the PCIe SKU table.
+Populate the disable register information for
+controller IDs 0 through 4 and link the entry
+to the IPQ9650 PCIe operations.
+
+Change-Id: I895ff456dca7e5cdf50b4d21bf89c286b3bb19b4
+Signed-off-by: Gurumoorthy Santhakumar <gsanthak@qti.qualcomm.com>
+---
+ drivers/pci/pcie_dw_qcom.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/pcie_dw_qcom.c b/drivers/pci/pcie_dw_qcom.c
+index 3243730642c..9dda0ad1504 100644
+--- a/drivers/pci/pcie_dw_qcom.c
++++ b/drivers/pci/pcie_dw_qcom.c
+@@ -710,6 +710,17 @@ static const struct pcie_sku ipq5424 = {
+ 	},
+ };
+ 
++static const struct pcie_sku ipq9650 = {
++	.max_pcie = 5,
++	.sku_info = {
++		[0] = { .reg = 0xA6244, .sts_bit = 0 },
++		[1] = { .reg = 0xA624C, .sts_bit = 0 },
++		[2] = { .reg = 0xA6254, .sts_bit = 0 },
++		[3] = { .reg = 0xA625C, .sts_bit = 0 },
++		[4] = { .reg = 0xA623C, .sts_bit = 0 },
++	},
++};
++
+ 
+ static const struct dm_pci_ops qcom_pcie_ops = {
+ 	.read_config	= pcie_dw_read_config,
+@@ -749,7 +760,7 @@ static const struct qcom_pcie_ops ops_ipq5210 = {
+ 
+ static const struct qcom_pcie_ops ops_ipq9650 = {
+ 	.config_sid = NULL,
+-	.sku = NULL,
++	.sku = &ipq9650,
+ 	.clear_sid = qcom_pcie_clear_sidtable,
+ };
+ 
+-- 
+2.34.1
+
